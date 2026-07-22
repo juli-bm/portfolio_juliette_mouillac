@@ -1,0 +1,13 @@
+@import './base.css';
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+}

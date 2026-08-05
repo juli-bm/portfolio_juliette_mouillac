@@ -11,3 +11,10 @@ body {
 #app {
   width: 100%;
 }
+
+/* Pins: ensure proper transform origin and allow rotation without clipping */
+.pin,
+[data-pin] {
+  display: inline-block; /* allow transforms without inline layout issues */
+  transform-origin: center center;
+}

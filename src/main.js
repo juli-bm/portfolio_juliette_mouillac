@@ -1,8 +1,15 @@
 import './assets/main.css'
 import './plugins/gsap'
-import './plugins/pins'
+import { applyPinRotations } from './plugins/pins'
 
 import { createApp } from 'vue'
 import App from './App.vue'
 
-createApp(App).mount('#app')
+const app = createApp(App)
+app.mount('#app')
+
+// Run pin rotation after the app mounts so dynamically-rendered pins are handled
+if (typeof applyPinRotations === 'function') {
+  // small timeout may help if child components render asynchronously
+  setTimeout(() => applyPinRotations(), 50);
+}

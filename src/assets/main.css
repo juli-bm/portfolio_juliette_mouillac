@@ -18,3 +18,16 @@ body {
   display: inline-block; /* allow transforms without inline layout issues */
   transform-origin: center center;
 }
+
+/* Chamboule (patch title letters): smooth transitions and preserve layout */
+.patch-title__letter {
+  display: inline-block;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Optional: container marker to group letters; add data-patch-title to the title wrapper if possible */
+[data-patch-title] {
+  position: relative;
+}

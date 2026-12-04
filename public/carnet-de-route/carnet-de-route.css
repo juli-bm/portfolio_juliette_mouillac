@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: 'Lacquer';
-  src: url('/assets/cv/fonts/lacquer.woff2') format('woff2');
+  src: url('../assets/cv/fonts/lacquer.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
   font-family: 'Covered By Your Grace';
-  src: url('/assets/cv/fonts/covered-by-your-grace.woff2') format('woff2');
+  src: url('../assets/cv/fonts/covered-by-your-grace.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -55,7 +55,7 @@ body {
   max-width: var(--largeur-max);
   margin: 0 auto;
   padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 5vw, 3rem);
-  background-image: url('/assets/cv/carnet.png');
+  background-image: url('../assets/cv/carnet.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-color: var(--couleur-fond);

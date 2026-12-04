@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carnet de route — CV de Juliette Mouillac</title>
+  <link rel="stylesheet" href="carnet-de-route.css">
+</head>
+<body>
+
+  <!--
+    Section CV "Carnet de route".
+    Ordre du DOM = ordre de lecture chronologique (du plus récent au plus ancien).
+    Le zigzag spatial du visuel (carte au trésor) est posé uniquement en CSS :
+    ne jamais réordonner ces <li> pour "coller" à la mise en page.
+  -->
+  <section class="carnet-route" aria-labelledby="carnet-route-titre">
+
+    <h2 id="carnet-route-titre" class="carnet-route__titre">Carnet de route</h2>
+
+    <!-- Définitions SVG réutilisées (croix au feutre, épingle géoloc) : purement décoratif -->
+    <svg class="carnet-route__defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="icon-croix" viewBox="0 0 78 76">
+          <path d="M48.2117 0.0559847C48.0924 0.00151391 48.0327 0.00717105 47.9074 -0.000371052C46.7456 0.61372 45.7909 2.2789 45.4382 3.53808C45.0475 3.20208 44.1037 2.32001 43.6065 2.36855C43.0084 2.6304 42.7949 3.91443 42.6925 4.53474C42.3281 6.74249 41.8054 8.8749 41.2844 11.0372C39.7415 17.7246 37.9128 24.3197 35.803 30.8051C35.3113 32.3028 34.7211 34.3162 34.0784 35.7449C33.8429 36.2685 32.0027 36.3199 31.2823 36.4127C28.4832 36.7609 25.5777 37.2678 22.7392 37.3455C17.536 37.4878 12.3449 37.1485 7.28998 38.2169C5.85131 38.5211 4.12351 38.5729 2.64022 38.8199C3.41178 39.0731 5.58331 39.29 6.56387 39.4791C4.41431 39.8009 2.05747 40.3462 -2.20722e-05 40.588C1.61115 41.2793 3.12228 41.1059 4.7897 41.1123L10.8222 41.1412C13.7895 41.1657 14.8391 41.1123 17.7492 42.0654C16.0688 42.3248 7.4394 42.8555 6.38815 43.6093C6.20523 43.8704 6.1841 44.1257 6.22952 44.4547C6.26288 44.6969 6.32651 44.9257 6.5394 45.0879C7.26698 45.6426 12.9094 45.4521 14.0665 45.3182C14.3722 46.0296 14.7017 46.4653 15.5047 46.4874C18.3156 46.565 21.4387 46.6642 24.2111 46.516C23.9757 46.6276 22.7823 47.1199 22.76 47.2197C22.4542 48.5856 26.1906 48.0762 26.6786 48.0503C28.0781 47.9706 29.481 47.9133 30.8863 47.8783C30.4622 49.6452 30.2472 51.4656 29.779 53.3302L28.2886 59.043C27.5202 61.9884 26.6296 64.9268 28.1129 68.0523C28.2099 68.2567 28.3401 68.4677 28.5506 68.5643C29.063 68.2357 29.2304 65.7786 29.4956 65.0506C29.94 63.8304 30.5779 62.8352 31.1051 61.6658C31.0648 63.0087 31.3275 64.4873 31.0096 65.7761C30.7387 66.8745 30.0832 67.9225 29.6241 68.945C29.2105 69.8661 27.4355 73.9705 27.7391 74.7896C27.8474 75.0818 28.1377 75.3103 28.4081 75.4456C28.6483 75.5657 29.0638 75.694 29.3107 75.5923C29.6137 75.4675 29.8325 74.9939 29.9516 74.7112C30.3053 73.8721 30.4845 72.8821 30.7156 71.9912C30.9998 70.9227 31.305 69.8615 31.6311 68.8083C31.78 69.0869 32.201 69.8438 32.2604 70.0714C32.6677 71.6334 32.0719 71.673 32.6853 73.3417C33.8445 72.681 34.0322 71.8512 34.5176 70.6476C34.3265 72.8036 34.2931 73.3734 35.2345 75.4283C35.9185 74.2281 35.9569 73.7619 36.3291 72.3838L40.9296 55.1024L42.1204 50.498C42.3483 49.6061 42.5824 48.5761 42.9175 47.7302C43.0838 47.4018 43.4629 47.2886 43.8199 47.2692C45.4762 47.1789 47.1981 47.226 48.8652 47.2319L58.7272 47.2362C62.2208 47.2225 66.9457 47.3153 70.1989 46.3707C66.9046 45.2631 65.1772 45.902 62.2617 45.49C62.9832 45.274 65.0143 45.1684 65.4363 44.938C67.9186 43.5832 70.7766 44.0288 73.6067 43.6055C75.305 43.3514 75.6174 43.4137 77.0488 42.3515C76.4107 42.2122 75.4885 42.2917 74.8093 42.31C72.6429 42.3684 70.223 42.8225 68.0521 42.5936C67.5845 42.5443 66.576 42.1698 66.1052 42.0036C67.7594 41.7029 69.6426 41.6346 71.291 41.2382C72.0432 41.0573 72.3049 40.6751 72.9485 40.3316C73.4363 40.0712 74.0699 40.002 74.6305 39.9238L74.685 39.8332L74.4336 39.4245C74.3628 38.5078 77.9392 38.8519 77.595 37.4068C76.9792 36.7821 76.1071 37.574 75.4233 37.6429C73.7112 37.8159 71.7958 37.696 70.0562 37.4645C69.7245 37.4204 69.0858 37.0257 68.7716 36.8468C70.4546 36.8046 72.1619 36.5762 73.8393 36.4682C74.2467 36.4419 74.8031 36.09 74.7611 35.6116C74.5289 35.2514 74.046 35.0877 73.6524 35.0653C67.5126 34.7157 61.3545 35.1385 55.2465 35.2504C53.7539 35.2778 52.193 35.5081 50.6975 35.5979C49.2019 35.6878 47.4682 35.4855 46.0561 35.6478C47.5593 31.0046 48.5183 26.2458 50.3955 21.7244C50.8247 20.6906 53.3109 15.036 53.2772 14.435L53.1866 14.3492C51.9506 14.6241 51.1007 17.0286 50.616 18.1087C50.0318 19.4022 49.4256 20.6842 48.7978 21.9541C49.0573 20.3544 49.6729 18.6764 49.9931 17.0734C50.1967 16.0546 50.5749 14.9873 50.6328 13.9367L50.2325 13.1819C50.3087 12.5901 50.8776 11.2422 50.3472 10.9205C50.0497 10.8971 49.8061 11.0602 49.55 11.1942C49.0859 12.0272 48.7639 12.609 48.1889 13.369C48.159 12.8755 48.1785 11.8302 47.8609 11.4919C47.5603 11.595 46.9518 13.1113 46.7005 13.5681C46.8666 11.3337 47.5877 10.4465 48.0647 8.46433C48.2897 7.52902 48.478 5.57567 48.4318 4.57841C48.4121 4.15386 48.1267 3.41517 48.1536 2.9096C48.2105 1.83604 48.6344 1.14315 48.2117 0.0559847Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24">
+          <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.7 6.44 11.68 6.72 11.93a1.14 1.14 0 0 0 1.56 0c.28-.25 6.72-6.23 6.72-11.93C19.5 5.36 16.14 2 12 2Zm0 10.25a2.75 2.75 0 1 1 0-5.5 2.75 2.75 0 0 1 0 5.5Z" fill="currentColor"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- Décor : fond de carnet, tracé pointillé, montagne, voiture. Aucune info ici. -->
+    <div class="carnet-route__decor" aria-hidden="true">
+      <img src="/assets/cv/montagne.png" alt="" class="carnet-route__montagne">
+      <img src="/assets/cv/voiture.png" alt="" class="carnet-route__voiture">
+      <svg class="carnet-route__tracé" viewBox="0 0 882 456" fill="none" focusable="false">
+        <path d="M19.1908 415.822C26.1628 418.532 29.6909 368.461 29.6908 359.684C29.6908 335.159 23.5966 326.673 19.1893 316.822C-6.31194 259.822 20.9791 253.482 29.6906 253.482C29.6906 253.482 59.2212 250.138 66.6605 253.482C77.413 258.314 92.2055 265.134 99.4355 267.822C110.614 271.979 133.536 268.413 138.009 260.822C143.035 252.291 143.78 251.565 144.189 238.322C144.431 230.466 141.689 226.322 138.009 216.822C135.455 210.229 112.207 207.067 105.189 205.508C94.5019 203.134 103.189 205.508 78.1886 205.508C63.9732 205.508 43.6886 205.508 33.6886 192.322C26.1543 182.388 24.6372 178.639 19.1893 169.322C14.1877 160.768 7.61834 144.545 3.68861 137.322C-0.639866 129.366 6.98477 108.236 14.1877 103.822C29.6908 94.3221 28.7437 98.3221 37.1877 98.3221C43.6877 98.3221 59.8521 95.8257 66.6605 89.1807C71.7813 84.1829 80.3199 84.8808 87.6813 82.7402C99.4355 79.3222 104.691 72.8222 115.191 68.3222C122.431 65.2191 131.772 63.2456 138.009 64.8222C146.827 67.0514 152.983 64.8537 160.691 68.3222C170.691 72.8222 174.191 68.3222 192.691 72.8222C202.541 75.2182 222.672 72.5421 229.691 76.8222C237.435 81.5448 265.586 75.9997 277.691 79.3222C287.984 82.1473 295.888 106.301 300.689 113.322C307.189 122.828 303.229 161.589 305.689 169.322C312.686 191.322 321.806 219.743 324.189 227.822C330.689 249.862 338.189 273.822 338.189 273.822C338.189 273.822 363.247 308.281 367.689 316.822C374.189 329.322 370.654 366.655 374.189 373.155C387.475 397.586 389.688 404.322 389.688 404.322C389.688 404.322 397.188 430.322 413.188 442.322C426.791 452.524 424.147 452.822 439.188 452.822C452.188 452.822 457.672 454.322 470.188 447.322C477.127 443.442 479.672 445.961 490.688 436.822C501.705 427.684 507.219 431.611 516.188 428.822C546.102 419.52 534.688 424.322 549.188 415.822C574.952 400.72 573.181 395.91 590.021 393.393C603.261 391.414 618.002 379.233 627.607 373.155C635.81 367.964 641.429 361.692 647.455 353.909C659.64 338.169 631.499 292.33 627.607 284.99C620.691 271.945 613.676 230.008 620.691 216.822C627.607 203.822 657.421 179.022 665.191 175.822C690.691 165.322 677.824 134.326 680.688 123.824C686.688 101.826 701.688 91.3242 701.688 91.3242L727.691 79.3222L765.691 76.8222L806.188 79.3222C806.188 79.3222 852.188 108.081 870.688 100.324C883.33 95.0236 879.188 68.8242 870.688 51.3242C862.188 33.8242 843.345 22.3737 824.688 9.32324C809.581 -1.24454 762.688 1.82418 745.688 9.32331C732.691 15.0569 680.927 32.7604 665.191 41.3222C640.486 54.7638 601.688 36.8222 601.688 22.8222" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 10" class="carnet-route__tracé-path"/>
+      </svg>
+    </div>
+
+    <ol class="carnet-route__parcours">
+
+      <!-- 1. Master — Poitiers — 2024–2026 -->
+      <li class="etape" id="etape-poitiers">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Diplôme</p>
+        <h3 class="etape__titre">Master Information Communication — Web éditorial et stratégie UX</h3>
+        <p class="etape__lieu">
+          <svg class="etape__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>
+          Université de Poitiers
+        </p>
+        <p class="etape__dates">
+          <time datetime="2024">2024</time>–<time datetime="2026">2026</time>
+        </p>
+        <ul class="etape__missions">
+          <li>Analyse des besoins utilisateurs, prototypage, architecture de l'information et optimisation de l'ergonomie</li>
+          <li>Conception et développement de sites et applications web, en environnement codé (HTML, CSS, JavaScript, PHP) et via CMS (WordPress)</li>
+          <li>Fondamentaux de la psychologie cognitive</li>
+        </ul>
+      </li>
+
+      <!-- 2. Stage — Ministère des Armées — Tours — 2026 (étape courante : pas de croix) -->
+      <li class="etape etape--courante" id="etape-tours">
+        <p class="etape__type">Stage</p>
+        <h3 class="etape__titre">UX/UI Designer</h3>
+        <p class="etape__lieu">
+          <svg class="etape__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>
+          Ministère des Armées et des anciens combattants — Tours
+        </p>
+        <p class="etape__dates">
+          <time datetime="2026">2026</time>
+        </p>
+        <ul class="etape__missions">
+          <li>Audit RGAA de systèmes d'information</li>
+          <li>Organisation d'ateliers avec utilisateurs du SI</li>
+          <li>Réalisation de diagrammes de parcours utilisateurs</li>
+          <li>Maquettage sur plusieurs SI</li>
+        </ul>
+      </li>
+
+      <!-- 3. Stage — Golden Cup — Montpellier — 2025 -->
+      <li class="etape" id="etape-montpellier">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Stage</p>
+        <h3 class="etape__titre">UX/UI Designer / Développeuse front-end</h3>
+        <p class="etape__lieu">
+          <svg class="etape__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>
+          Golden Cup — Montpellier
+        </p>
+        <p class="etape__dates">
+          <time datetime="2025">2025</time>
+        </p>
+        <ul class="etape__missions">
+          <li>Audit UX d'un site web et d'une application</li>
+          <li>Prototypage des modifications recommandées</li>
+          <li>Intégration web des maquettes réalisées</li>
+        </ul>
+      </li>
+
+      <!-- 4. Job étudiant — Intermarché — 2021–2025 (pas de lieu précisé) -->
+      <li class="etape" id="etape-intermarche">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Job étudiant</p>
+        <h3 class="etape__titre">Hôtesse de caisse</h3>
+        <p class="etape__lieu">Intermarché</p>
+        <p class="etape__dates">
+          <time datetime="2021">2021</time>–<time datetime="2025">2025</time>
+        </p>
+      </li>
+
+      <!-- 5. Stage — Emily's Pillow — Bordeaux — 2024 -->
+      <li class="etape" id="etape-emilys-pillow">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Stage</p>
+        <h3 class="etape__titre">Emily's Pillow</h3>
+        <p class="etape__lieu">
+          <svg class="etape__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>
+          Bordeaux
+        </p>
+        <p class="etape__dates">
+          <time datetime="2024">2024</time>
+        </p>
+        <ul class="etape__missions">
+          <li>Gestion des stocks et commandes clients</li>
+          <li>Proofreading et traduction du site web en anglais</li>
+          <li>Community management</li>
+        </ul>
+      </li>
+
+      <!-- 6. Licence LEA — Université Bordeaux Montaigne — 2020–2024 -->
+      <li class="etape" id="etape-bordeaux-montaigne">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Diplôme</p>
+        <h3 class="etape__titre">Licence Langues Étrangères Appliquées</h3>
+        <p class="etape__lieu">
+          <svg class="etape__pin" aria-hidden="true" focusable="false"><use href="#icon-pin"/></svg>
+          Université Bordeaux Montaigne
+        </p>
+        <p class="etape__dates">
+          <time datetime="2020">2020</time>–<time datetime="2024">2024</time>
+        </p>
+        <ul class="etape__missions">
+          <li>Traduction Anglais-Français-Russe</li>
+          <li>Introduction au développement web</li>
+        </ul>
+      </li>
+
+      <!-- 7. Baccalauréat — 2020 -->
+      <li class="etape" id="etape-bac">
+        <svg class="etape__croix" aria-hidden="true" focusable="false"><use href="#icon-croix"/></svg>
+        <p class="etape__type">Diplôme</p>
+        <h3 class="etape__titre">Baccalauréat Économique et Social</h3>
+        <p class="etape__dates">
+          <time datetime="2020">2020</time>
+        </p>
+      </li>
+
+    </ol>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="carnet-de-route.js"></script>
+</body>
+</html>

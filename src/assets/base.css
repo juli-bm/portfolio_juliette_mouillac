@@ -1,53 +1,49 @@
-/* color palette from <https://github.com/vuejs/theme> */
+/* Charte graphique Juliette Mouillac */
 :root {
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
+  color-scheme: light;
+  --color-background: #f7f1e6;
+  --color-surface: #fbf7ed;
+  --color-text: #000000;
+  --color-on-pastel: #241a20;
+  --color-focus: #694271;
+  --page-wash: linear-gradient(#f7f1e68c, #f7f1e68c);
+  --page-blend: normal;
+  --color-primary: #f7c1ba;
+  --color-cv-download: #ad5f6d;
+  --color-secondary: #f7efc4;
+  --color-tertiary: #425867;
 
-  --vt-c-black: #181818;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
-
-  --vt-c-indigo: #2c3e50;
-
-  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-  --vt-c-text-light-1: var(--vt-c-indigo);
-  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-  --vt-c-text-dark-1: var(--vt-c-white);
-  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+  --font-title: 'Special Elite', cursive;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-size-card-title: 1.6rem;
+  --font-size-small: 0.85rem;
+  --nav-label-size: 0.8rem;
+  --nav-label-weight: 700;
+  --nav-label-tracking: 0.02em;
+  --nav-foreground: #fff;
+  --side-nav-right: 1.5rem;
+  --side-nav-width: 4.5rem;
+  --nav-home: #996e35;
+  --cursor-idle: url('./images/curseur/cat_hover_trail.png') 8 6;
+  --cursor-paw-image: url('./images/curseur/cat_paw_cursor.png');
+  --cursor-hover: var(--cursor-paw-image) 28 8;
+  /* Le point de clic reste fixe pendant que la patte descend de trois pixels. */
+  --cursor-paw-pressed: var(--cursor-paw-image) 28 5;
+  --cursor-background-pressed: url('./images/curseur/cat_hand_trail.png') 21 12;
 }
 
-/* semantic color variables for this project */
-:root {
-  --color-background: var(--vt-c-white);
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
-
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
-
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-
-  --section-gap: 160px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #423047;
+  --color-surface: #543c55;
+  --color-text: #fff3e9;
+  --color-primary: #ffc2b3;
+  --color-secondary: #ffdfa4;
+  --color-tertiary: #f5cada;
+  --color-focus: #ffdd9e;
+  --page-wash: radial-gradient(ellipse at 16% 6%, #79536e, #64415e 48%, #4f385c);
+  --page-blend: multiply, normal;
+  --nav-outline: #efc9db;
 }
 
 *,
@@ -61,26 +57,120 @@
 body {
   min-height: 100vh;
   color: var(--color-text);
-  background: var(--color-background);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
+  background: var(--page-wash), var(--color-background)
+    url('./images/background/linen3-bg.jpg') repeat;
+  background-blend-mode: var(--page-blend);
+  font-family: var(--font-body);
+  font-size: 1rem;
   line-height: 1.6;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
-  font-size: 15px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  cursor: var(--cursor-idle), auto;
+}
+
+:is(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.section-anchor {
+  scroll-margin-block-start: 1rem;
+}
+
+/* les éléments de formulaire ont un cursor "default" natif du navigateur : on force l'héritage
+   pour que le chat reste visible partout, y compris au survol des boutons/liens */
+a,
+button,
+input,
+select,
+textarea,
+[role='button'] {
+  cursor: inherit;
+}
+
+/* La même patte sur toutes les commandes et les éléments déplaçables. */
+:is(a[href], button:enabled, [role='button'], input[type='submit']:enabled, input[type='button']:enabled):hover {
+  cursor: var(--cursor-hover), pointer;
+}
+
+[data-draggable]:hover {
+  cursor: var(--cursor-hover), grab;
+}
+
+body:active {
+  cursor: var(--cursor-background-pressed), auto;
+}
+
+:is(a[href], button:enabled, [role='button'], input[type='submit']:enabled, input[type='button']:enabled):active {
+  cursor: var(--cursor-paw-pressed), pointer;
+}
+
+/* La patte reste enfoncée même si le pointeur sort de l’élément glissé. */
+[data-draggable]:active {
+  cursor: var(--cursor-paw-pressed), grabbing;
+}
+
+body:has(.is-pointer-held),
+body:has(.is-pointer-held) * {
+  cursor: var(--cursor-paw-pressed), grabbing !important;
+}
+
+/* Style de bouton pilule unifié, aligné sur le style flat/minimal de la navbar */
+.pill-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--font-size-small);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-on-pastel);
+  text-decoration: none;
+  max-inline-size: 100%;
+  padding: 0.8rem clamp(0.65rem, 4vw, 1.6rem);
+  overflow-wrap: anywhere;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill-button > span:first-child {
+  min-inline-size: 0;
+}
+
+.pill-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.pill-button--principal {
+  background: var(--color-primary);
+}
+
+.pill-button--secondaire {
+  background: var(--color-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

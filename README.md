@@ -40,3 +40,20 @@ npm run dev
 ```sh
 npm run build
 ```
+
+## Formulaire de contact
+
+Par défaut, le formulaire prépare un brouillon dans l’application de messagerie.
+Pour activer l’envoi depuis le site, renseigner l’URL publique du service dans
+`.env.local` (ou dans les variables de l’hébergeur avant la compilation).
+
+```dotenv
+VITE_CONTACT_ENDPOINT=https://exemple.fr/api/contact
+```
+
+Le service doit accepter une requête POST JSON contenant les champs `name`,
+`email`, `message` et `subject`. Il doit autoriser l’origine du portfolio
+si son URL est sur un autre domaine et répondre avec un statut 2xx après
+acceptation du message. Configurer le destinataire et la protection antispam
+sur le service. Cette variable est publique et ne doit contenir aucun secret.
+Redémarrer Vite ou reconstruire le site après modification.
